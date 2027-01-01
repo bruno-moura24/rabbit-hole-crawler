@@ -109,3 +109,7 @@ Este projeto foi desenvolvido exclusivamente para fins educacionais e de demonst
 Não possui vínculo com nenhuma instituição, canal, ou plataforma externa, nem deve ser utilizado para coleta de dados em larga escala sem consentimento.
 
 Use com responsabilidade. ✅
+
+## 📄 Licença
+
+[MIT](LICENSE)
