@@ -6,18 +6,20 @@
 
 ## 2. Coleta de Títulos
 - O módulo `crawler.py` utiliza a biblioteca `yt-dlp` para acessar o canal e extrair os títulos dos vídeos.
+- O endereço de um canal traz abas (vídeos, ao vivo, shorts). Os títulos vêm de dentro delas, nessa ordem, até o limite.
 - Limite padrão: 10 títulos (pode ser ajustado no código).
-- Caso não sejam encontrados títulos, o programa encerra com uma mensagem de erro.
+- Se o canal não abrir ou não tiver títulos, o programa encerra com uma mensagem de erro.
 
 ## 3. Classificação dos Títulos
 - O módulo `classifier_local.py` recebe os títulos e utiliza o Ollama (modelo local, ex: `mistral`) para classificar cada título em um tema principal.
-- Para cada título, é gerado um prompt e enviado ao Ollama via linha de comando.
+- Para cada título, é gerado um prompt e enviado à API local do Ollama, que obriga o modelo a responder em JSON.
+- Se o modelo falhar em algum título, o programa explica o motivo e não grava nada.
 - O resultado é uma lista de dicionários com o conteúdo e o tema classificado.
 
 ## 4. Agrupamento Semântico
-- O módulo `embedder.py` utiliza o modelo `sentence-transformers/all-MiniLM-L6-v2` para gerar embeddings dos temas.
+- O módulo `embedder.py` utiliza o modelo `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` para gerar embeddings dos temas.
 - Utiliza FAISS para calcular similaridade entre os temas e agrupar por proximidade semântica.
-- Para cada tema, são identificados os temas mais semelhantes (top_k = 3 por padrão).
+- Para cada tema, são identificados até dois temas diferentes dele e mais semelhantes (top_k = 2 por padrão). Temas repetidos contam como um só.
 
 ## 5. Geração do Resultado Final
 - O script principal (`main.py`) monta uma lista final contendo:
@@ -44,7 +46,7 @@ graph TD;
 ## Detalhes Técnicos
 
 - **yt-dlp**: Ferramenta para extração de metadados de vídeos do YouTube.
-- **Ollama + Mistral**: IA local para classificação de temas, garantindo privacidade e rapidez.
+- **Ollama + Mistral**: IA local para classificação de temas, na própria máquina.
 - **Sentence Transformers**: Geração de embeddings para análise semântica.
 - **FAISS**: Indexação e busca eficiente de similaridade entre temas.
 
@@ -59,6 +61,6 @@ graph TD;
 - Interface gráfica para facilitar o uso.
 
 ## Erros Comuns
-- **Ollama não instalado ou não rodando**: A classificação não funcionará.
+- **Ollama não instalado ou não rodando**: O programa avisa e encerra.
 - **Modelos não disponíveis**: Certifique-se de baixar o modelo desejado com `ollama pull <modelo>`.
 - **Problemas de dependências**: Instale todos os pacotes do `requirements.txt`.

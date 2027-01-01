@@ -1,5 +1,6 @@
+# O yt-dlp fica sem versão fixa: o YouTube muda, e as versões antigas param de funcionar.
 yt-dlp
-faiss-cpu
-sentence-transformers
-torch
-numpy
+faiss-cpu==1.16.1
+httpx==0.29.0
+ollama==0.6.5
+sentence-transformers==6.3.0
